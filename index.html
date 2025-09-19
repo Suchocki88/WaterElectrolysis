@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Electrolysis Investigation - Standards Alignment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.2em;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .activity-overview {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .overview-item {
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .overview-label {
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 5px;
+        }
+        
+        .selector-container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .selector-container h3 {
+            margin-top: 0;
+            color: #3498db;
+            font-size: 1.3em;
+        }
+        
+        select {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 6px;
+            background-color: white;
+            cursor: pointer;
+        }
+        
+        select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+        
+        .standards-content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 20px;
+            min-height: 200px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .standard-item {
+            margin-bottom: 20px;
+            padding: 18px;
+            background-color: #f8f9fa;
+            border-left: 4px solid #3498db;
+            border-radius: 0 6px 6px 0;
+        }
+        
+        .standard-code {
+            font-weight: bold;
+            color: #3498db;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+        
+        .standard-text {
+            margin: 10px 0;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+        
+        .activity-connection {
+            color: #666;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #ddd;
+            font-size: 0.95em;
+        }
+        
+        .connection-item {
+            margin: 6px 0;
+            padding-left: 15px;
+            position: relative;
+        }
+        
+        .connection-item::before {
+            content: "•";
+            color: #2c3e50;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .placeholder {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 60px 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border: 2px dashed #ccc;
+        }
+        
+        .coverage-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .full-coverage {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .partial-coverage {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .related-coverage {
+            background-color: #cce7ff;
+            color: #004085;
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+            }
+            .selector-container {
+                display: none;
+            }
+            .standards-content {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Water Electrolysis Investigation</h1>
+    <p>Standards Alignment Tool - Empirical Composition Analysis</p>
+</div>
+
+<div class="activity-overview">
+    <h2>Activity Overview</h2>
+    <div class="overview-grid">
+        <div class="overview-item">
+            <div class="overview-label">Grade Level</div>
+            High School Chemistry
+        </div>
+        <div class="overview-item">
+            <div class="overview-label">Duration</div>
+            45 minutes
+        </div>
+        <div class="overview-item">
+            <div class="overview-label">Primary Standard</div>
+            CHE.4.8 (Empirical Composition)
+        </div>
+        <div class="overview-item">
+            <div class="overview-label">Investigation Method</div>
+            Electrolysis with gas volume analysis
+        </div>
+        <div class="overview-item">
+            <div class="overview-label">Materials</div>
+            9V batteries, pencils, simple glassware
+        </div>
+        <div class="overview-item">
+            <div class="overview-label">Real-World Connection</div>
+            Hydrogen fuel production and water purity testing
+        </div>
+    </div>
+</div>
+
+<div class="selector-container">
+    <h3>Select Your State Standards</h3>
+    <select id="stateSelector" onchange="displayStandards()">
+        <option value="">Choose your state...</option>
+        <option value="general">General Chemistry Standards (CHE.4.8)</option>
+        <option value="ngss">Next Generation Science Standards (NGSS)</option>
+        <option value="texas">Texas Essential Knowledge and Skills (TEKS)</option>
+        <option value="california">California Science Standards</option>
+        <option value="florida">Florida Standards</option>
+        <option value="newyork">New York State Learning Standards</option>
+        <option value="virginia">Virginia Science Standards of Learning</option>
+        <option value="georgia">Georgia Standards of Excellence</option>
+        <option value="northcarolina">North Carolina Essential Standards</option>
+        <option value="crosscurricular">Cross-Curricular Connections</option>
+    </select>
+</div>
+
+<div class="standards-content" id="standardsDisplay">
+    <div class="placeholder">
+        Select a state from the dropdown menu above to view aligned standards for this activity.
+    </div>
+</div>
+
+<script>
+const standardsData = {
+    general: {
+        title: "General Chemistry Standards (Target Standard)",
+        standards: [
+            {
+                code: "CHE.4.8",
+                coverage: "full",
+                text: "Plan and conduct controlled scientific investigations to produce mathematical evidence of the empirical composition of a compound.",
+                connections: [
+                    "Students design controlled electrolysis experiment with consistent variables",
+                    "Collect quantitative gas volume data over timed intervals",
+                    "Calculate volume ratios and compare to theoretical 2:1 H₂:O₂ ratio",
+                    "Use mathematical analysis (percent error) to evaluate experimental accuracy",
+                    "Apply stoichiometric principles to determine empirical formula of water",
+                    "Connect experimental observations to balanced chemical equations"
+                ]
+            }
+        ]
+    },
+    
+    ngss: {
+        title: "Next Generation Science Standards (NGSS)",
+        standards: [
+            {
+                code: "HS-PS1-3",
+                coverage: "full",
+                text: "Plan and conduct an investigation to gather evidence to compare the structure of substances at the bulk scale to infer the strength of electrical forces between particles.",
+                connections: [
+                    "Students investigate water's molecular structure through decomposition",
+                    "Use electrical forces (electrolysis) to break chemical bonds",
+                    "Compare bulk properties (liquid water) to molecular components (H₂, O₂ gases)",
+                    "Gather quantitative evidence about molecular composition through gas analysis",
+                    "Infer molecular structure from experimental decomposition ratios"
+                ]
+            },
+            {
+                code: "HS-PS1-7",
+                coverage: "partial",
+                text: "Use mathematical representations to support the claim that atoms, and therefore mass, are conserved during a chemical reaction.",
+                connections: [
+                    "Students observe decomposition reaction: 2H₂O → 2H₂ + O₂",
+                    "Use mathematical ratios to verify atomic conservation",
+                    "Note: Focus on composition rather than detailed mass conservation analysis"
+                ]
+            },
+            {
+                code: "HS-ETS1-3",
+                coverage: "related",
+                text: "Evaluate a solution to a complex real-world problem based on prioritized criteria and trade-offs.",
+                connections: [
+                    "Students evaluate experimental design for accuracy and safety",
+                    "Consider trade-offs between gas collection methods",
+                    "Apply results to real-world hydrogen production challenges"
+                ]
+            }
+        ]
+    },
+    
+    texas: {
+        title: "Texas Essential Knowledge and Skills (TEKS)",
+        standards: [
+            {
+                code: "C.7(A)",
+                coverage: "full",
+                text: "Name ionic and molecular compounds using International Union of Pure and Applied Chemistry (IUPAC) nomenclature rules.",
+                connections: [
+                    "Students work with molecular compound H₂O and its decomposition products",
+                    "Apply knowledge of chemical formulas to predict electrolysis products",
+                    "Use proper chemical nomenclature for hydrogen gas and oxygen gas",
+                    "Connect molecular formulas to experimental composition analysis"
+                ]
+            },
+            {
+                code: "C.8(A)",
+                coverage: "full",
+                text: "Define and use the concept of a mole, Avogadro's number, and molar mass to solve problems.",
+                connections: [
+                    "Students apply mole concept to gas volume measurements",
+                    "Use Avogadro's law relationship: equal volumes = equal moles at same T,P",
+                    "Calculate mole ratios from experimental volume ratios",
+                    "Apply molar relationships to determine empirical formula"
+                ]
+            },
+            {
+                code: "C.2(A)",
+                coverage: "full",
+                text: "Plan and implement comparative and descriptive investigations by making observations and asking well-defined questions.",
+                connections: [
+                    "Students plan electrolysis investigation to test water's composition",
+                    "Make systematic observations of gas production at different electrodes",
+                    "Ask well-defined questions about volume ratios and molecular composition",
+                    "Implement controlled experimental procedures with proper variables"
+                ]
+            }
+        ]
+    },
+    
+    california: {
+        title: "California Science Standards",
+        standards: [
+            {
+                code: "Chemistry 2d",
+                coverage: "full",
+                text: "Students know how to determine the molar mass of a molecule from its chemical formula and a table of atomic masses and how to convert the mass of a molecular substance to moles, number of particles, or volume of gas at standard temperature and pressure.",
+                connections: [
+                    "Students determine molar relationships from gas volumes at standard conditions",
+                    "Convert experimental volume data to mole ratios using gas law principles",
+                    "Apply atomic masses to verify empirical formula calculations",
+                    "Use standard temperature and pressure relationships for gas analysis"
+                ]
+            },
+            {
+                code: "Chemistry 3h",
+                coverage: "partial",
+                text: "Students know how to identify reactions that involve oxidation and reduction and how to balance oxidation-reduction reactions.",
+                connections: [
+                    "Students observe oxidation-reduction reactions at electrodes",
+                    "Understand electron transfer in electrolysis process",
+                    "Note: Focus on composition analysis rather than detailed redox balancing"
+                ]
+            }
+        ]
+    },
+    
+    florida: {
+        title: "Florida Standards",
+        standards: [
+            {
+                code: "SC.912.P.8.7",
+                coverage: "full",
+                text: "Interpret formula representations of molecules and compounds in terms of composition and structure.",
+                connections: [
+                    "Students interpret H₂O formula in terms of atomic composition",
+                    "Use experimental data to verify molecular composition",
+                    "Connect chemical formulas to observable decomposition products",
+                    "Analyze molecular structure through empirical composition determination"
+                ]
+            },
+            {
+                code: "SC.912.P.8.8",
+                coverage: "partial",
+                text: "Characterize types of chemical reactions, for example: redox, acid-base, synthesis, and single and double replacement reactions.",
+                connections: [
+                    "Students observe electrolysis as decomposition reaction type",
+                    "Understand redox processes occurring at electrodes",
+                    "Note: Primary focus on composition rather than reaction classification"
+                ]
+            }
+        ]
+    },
+    
+    newyork: {
+        title: "New York State Learning Standards",
+        standards: [
+            {
+                code: "PS1.3a",
+                coverage: "full",
+                text: "Elements can combine in a multitude of ways. The periodic table can be used to predict the combining capacity of elements.",
+                connections: [
+                    "Students analyze how hydrogen and oxygen combine to form water",
+                    "Use periodic table knowledge to predict H₂O composition",
+                    "Verify combining ratios through experimental decomposition",
+                    "Apply periodic trends to understand molecular formation"
+                ]
+            },
+            {
+                code: "PS1.3b",
+                coverage: "full",
+                text: "When elements and compounds are symbols and chemical formulas can be used to represent them.",
+                connections: [
+                    "Students use chemical symbols H₂, O₂, and H₂O in analysis",
+                    "Apply chemical formulas to represent electrolysis reaction",
+                    "Connect symbolic representations to experimental observations",
+                    "Use proper chemical notation in empirical formula determination"
+                ]
+            }
+        ]
+    },
+    
+    virginia: {
+        title: "Virginia Science Standards of Learning",
+        standards: [
+            {
+                code: "CH.2a",
+                coverage: "full",
+                text: "Investigate and understand that experiments in which variables are measured, analyzed, and evaluated produce observations and verifiable data.",
+                connections: [
+                    "Students measure gas volume variables over time",
+                    "Analyze volume ratio data to determine composition",
+                    "Evaluate experimental accuracy through percent error calculations",
+                    "Produce verifiable data supporting empirical formula determination"
+                ]
+            },
+            {
+                code: "CH.2c",
+                coverage: "full",
+                text: "Investigate and understand that scientific inquiry and experimentation involve careful observation and measurement.",
+                connections: [
+                    "Students make careful observations of gas production rates",
+                    "Use precise measurement techniques for volume determination",
+                    "Apply systematic data collection over multiple time intervals",
+                    "Demonstrate proper experimental techniques for reliable results"
+                ]
+            }
+        ]
+    },
+    
+    georgia: {
+        title: "Georgia Standards of Excellence",
+        standards: [
+            {
+                code: "SChC.2",
+                coverage: "full",
+                text: "Analyze and interpret data to determine if a chemical reaction has occurred.",
+                connections: [
+                    "Students analyze gas production data as evidence of chemical reaction",
+                    "Interpret volume ratios to confirm decomposition has occurred",
+                    "Use quantitative data to verify chemical change",
+                    "Apply analytical skills to determine reaction products"
+                ]
+            },
+            {
+                code: "SChC.3",
+                coverage: "partial",
+                text: "Use mathematics and computational thinking to express the concentrations of solutions quantitatively.",
+                connections: [
+                    "Students use mathematical thinking to express gas ratios quantitatively",
+                    "Apply computational analysis to volume measurements",
+                    "Note: Focus on composition rather than solution concentrations"
+                ]
+            }
+        ]
+    },
+    
+    northcarolina: {
+        title: "North Carolina Essential Standards",
+        standards: [
+            {
+                code: "Chm.2.1.3",
+                coverage: "full",
+                text: "Explain stoichiometry as it relates to chemical formulas and chemical equations.",
+                connections: [
+                    "Students apply stoichiometric principles to electrolysis equation",
+                    "Use chemical formulas to predict gas production ratios",
+                    "Connect balanced equations to experimental volume measurements",
+                    "Apply stoichiometric calculations to empirical formula determination"
+                ]
+            },
+            {
+                code: "Chm.1.1.2",
+                coverage: "partial",
+                text: "Compare and contrast the historical development of atomic theory.",
+                connections: [
+                    "Students apply modern atomic theory to understand molecular decomposition",
+                    "Connect historical understanding of compounds to experimental evidence",
+                    "Note: Focus on practical application rather than historical development"
+                ]
+            }
+        ]
+    },
+    
+    crosscurricular: {
+        title: "Cross-Curricular Connections",
+        standards: [
+            {
+                code: "Mathematics",
+                coverage: "related",
+                text: "Ratio and proportion analysis in experimental data interpretation.",
+                connections: [
+                    "Calculate volume ratios and compare to theoretical predictions",
+                    "Apply percent error formulas to evaluate experimental accuracy",
+                    "Use proportional reasoning to scale laboratory results",
+                    "Analyze trends in data collected over time intervals"
+                ]
+            },
+            {
+                code: "Physics",
+                coverage: "related",
+                text: "Electrical circuits and energy transfer in electrochemical processes.",
+                connections: [
+                    "Apply electrical circuit principles to electrolysis setup",
+                    "Understand energy transfer in chemical bond breaking",
+                    "Connect electrical current to rate of chemical reaction",
+                    "Analyze relationship between voltage and reaction efficiency"
+                ]
+            },
+            {
+                code: "Environmental Science",
+                coverage: "related",
+                text: "Hydrogen as renewable energy source and water quality analysis.",
+                connections: [
+                    "Connect electrolysis to renewable hydrogen production methods",
+                    "Apply composition analysis techniques to environmental water testing",
+                    "Understand role of hydrogen in clean energy systems",
+                    "Analyze environmental impact of different energy production methods"
+                ]
+            },
+            {
+                code: "Engineering",
+                coverage: "related",
+                text: "Fuel cell technology and electrochemical engineering applications.",
+                connections: [
+                    "Apply electrolysis principles to fuel cell design concepts",
+                    "Understand engineering challenges in hydrogen production",
+                    "Connect laboratory results to industrial-scale applications",
+                    "Analyze efficiency factors in electrochemical processes"
+                ]
+            }
+        ]
+    }
+};
+
+function displayStandards() {
+    const selector = document.getElementById('stateSelector');
+    const display = document.getElementById('standardsDisplay');
+    const selectedState = selector.value;
+    
+    if (!selectedState) {
+        display.innerHTML = '<div class="placeholder">Select a state from the dropdown menu above to view aligned standards for this activity.</div>';
+        return;
+    }
+    
+    const data = standardsData[selectedState];
+    if (!data) {
+        display.innerHTML = '<div class="placeholder">Standards data not available for selected state.</div>';
+        return;
+    }
+    
+    let html = `<h3>${data.title}</h3>`;
+    
+    data.standards.forEach(standard => {
+        const coverageClass = standard.coverage === 'full' ? 'full-coverage' : 
+                             standard.coverage === 'partial' ? 'partial-coverage' : 'related-coverage';
+        const coverageText = standard.coverage === 'full' ? 'Full Coverage' :
+                            standard.coverage === 'partial' ? 'Partial Coverage' : 'Related';
+        
+        html += `
+            <div class="standard-item">
+                <div class="coverage-badge ${coverageClass}">${coverageText}</div>
+                <div class="standard-code">${standard.code}</div>
+                <div class="standard-text">${standard.text}</div>
+                <div class="activity-connection">
+                    <strong>How this activity addresses the standard:</strong>
+                    ${standard.connections.map(conn => `<div class="connection-item">${conn}</div>`).join('')}
+                </div>
+            </div>
+        `;
+    });
+    
+    display.innerHTML = html;
+}
+</script>
+
+</body>
+</html>
